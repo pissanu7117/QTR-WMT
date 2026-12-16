@@ -7,7 +7,7 @@
 <meta content="#092d66" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<title>QTR Transport Report V1.9</title>
+<title>QTR Transport Report V2.0</title>
 <link rel="icon" type="image/png" href="favicon.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
 
@@ -114,9 +114,9 @@
 <body>
 <main class="app">
 <header class="hero">
-<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V1.9</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
+<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.0</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
 </header>
-<div class="content">
+<div class="content"><div class="actions"><button class="action a-blue" id="reportTab">รายงานเที่ยวงาน</button><button class="action a-green" id="financeTab">การเงิน</button></div><section id="financePage" class="card hidden"><div class="cardhead">การเงิน</div><div class="cardbody"><div class="field"><label>เดือน</label><input type="month" id="finMonth"></div><div id="finTotals"></div><div class="field"><label>วันที่เริ่มใช้ราคา</label><input type="date" id="rateDate"></div><div class="field"><label>ค่าขนส่งต่อเที่ยว</label><input type="number" min="0" id="rateValue"></div><button class="mini-btn" id="rateSave">บันทึกราคา</button><div id="rateList"></div><div id="finTrips"></div></div></section><div id="reportPage">
 <section class="card"><div class="cardhead">🚚 ข้อมูลประจำงาน <button class="mini-btn" id="editInfo">✎ แก้ไขข้อมูล</button></div><div class="cardbody"><div class="grid2">
 <div class="field"><label for="employer">ผู้ว่าจ้าง (ถ้ามี)</label><input id="employer" readonly value=""/></div><div class="field"><label>ต้นทาง</label><input id="origin" readonly="" value="เสริมสุข ชลบุรี"/></div><div class="field"><label>ปลายทาง</label><input id="destination" readonly="" value="ซีพี ออลล์ ชลบุรี"/></div><div class="field"><label>ทะเบียนหัวรถ</label><input id="truckPlate" readonly="" value="71-7117 ฉช."/></div><div class="field"><label>ทะเบียนลูกพ่วง</label><input id="trailerPlate" readonly="" value="71-7118 ฉช."/></div><div class="field span2"><label>คนขับชื่อ</label><input id="driver" readonly="" value="นายพิษณุ ผ่องภิญโญ"/></div></div></div></section>
 <section class="card"><div class="cardbody"><div class="date-wrap"><label for="jobDate">📅 วันที่รับสินค้า</label><input id="jobDate" type="date"/></div></div></section>
@@ -131,7 +131,7 @@
 <section class="card"><div class="cardhead backup-head">🗂 เที่ยวงานที่บันทึกไว้ <div class="backup-actions"><button class="mini-btn" id="exportBackup">สำรองข้อมูล</button><button class="mini-btn" id="importBackup">นำเข้าข้อมูล</button><input type="file" accept=".json,application/json" id="backupFile" class="hidden"></div></div><div class="cardbody" id="tripList"><span class="helper">ยังไม่มีเที่ยวงานที่บันทึก</span></div></section>
 <p class="tip">หมายเหตุ: ปุ่มส่ง LINE จะเปิดหน้าต่างแชร์ของ iPhone เพื่อให้เลือก LINE และห้องแชตด้วยตนเอง ไม่สามารถส่งอัตโนมัติโดยไม่ยืนยันได้ การจัดกลุ่มรูปสูงสุด 12 รูปขึ้นอยู่กับการรองรับของ LINE และ iOS ควรสำรองข้อมูลเป็นระยะ เพราะข้อมูลที่เก็บใน Safari อาจหายเมื่อมีการล้างข้อมูลเว็บไซต์</p>
 <div class="notice">ⓘ บันทึกข้อมูลการรับ–ส่งสินค้า พร้อมรูปภาพ และแยกแชร์ข้อความ/รูปภาพเข้า LINE</div>
-<div class="bottomline">QTR · Transport Report · Version 1.9</div>
+</div><div class="bottomline">QTR · Transport Report · Version 2.0</div>
 </div>
 </main>
 <div aria-label="แก้ไขข้อมูลประจำงาน" aria-modal="true" class="dialog hidden" id="editDialog" role="dialog"><div><h3>✎ แก้ไขข้อมูลประจำงาน</h3><div id="editFields"></div><div class="actions"><button class="action a-blue" id="cancelInfo">ยกเลิก</button><button class="action a-green" id="saveInfo">บันทึกข้อมูล</button></div></div></div>
@@ -180,13 +180,13 @@ const validPhotos=p=>Array.isArray(p)&&p.length<=12&&p.every(x=>typeof x==='stri
 for(const row of obj.trips){if(!row||typeof row.id!=='string'||!row.id.startsWith('trip_')||!row.data||typeof row.data.jobDate!=='string'||!Number.isFinite(row.time)||!validPhotos(row.photos||[])||formIds.some(k=>row.data[k]!=null&&typeof row.data[k]!=='string'))throw Error('ข้อมูลเที่ยวงานไม่ถูกต้อง')}
 if(!confirm('นำเข้า '+obj.trips.length+' เที่ยวงาน? ข้อมูลเดิมและรายการที่มีรหัสซ้ำจะไม่ถูกเขียนทับ'))return;
 let added=0,skipped=0;
-for(const row of obj.trips){if(await getItem(row.id)){skipped++;continue}const data=Object.fromEntries(formIds.map(k=>[k,row.data[k]||'']));if(!await putItem({id:row.id,time:row.time,data,photos:row.photos||[],paid:row.paid===true}))throw Error('นำเข้าได้ '+added+' เที่ยว ก่อนพบข้อผิดพลาด');setIds([row.id,...listIds().filter(x=>x!==row.id)]);added++}
-await listTrips();toast('นำเข้า '+added+' เที่ยว · ข้ามรายการซ้ำ '+skipped+' เที่ยว');
+for(const row of obj.trips){if(await getItem(row.id)){skipped++;continue}const data=Object.fromEntries(formIds.map(k=>[k,row.data[k]||'']));if(!await putItem({id:row.id,time:row.time,data,photos:row.photos||[],paid:row.paid===true,finance:validFinance(row.finance)?row.finance:undefined}))throw Error('นำเข้าได้ '+added+' เที่ยว ก่อนพบข้อผิดพลาด');setIds([row.id,...listIds().filter(x=>x!==row.id)]);added++}
+if(Array.isArray(obj.rates)){const rates=readRates();for(const x of obj.rates){if(x&&typeof x.date==='string'&&Number.isFinite(x.price)&&x.price>=0&&!rates.some(y=>y.date===x.date))rates.push(x)}localStorage.setItem('qtr_rates',JSON.stringify(rates))}await listTrips();toast('นำเข้า '+added+' เที่ยว · ข้ามรายการซ้ำ '+skipped+' เที่ยว');
 }catch(e){await listTrips();toast(e.message||'นำเข้าไม่สำเร็จ')}
 }
 $('importBackup').onclick=()=>$('backupFile').click();
 $('backupFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await importBackup(f)};
-async function exportBackup(){let obj={app:'QTR Transport Report',version:1,exported:new Date().toISOString(),draft:readForm(),draftPhotos:pics,trips:[]};for(let id of listIds()){let x=await getItem(id);if(x)obj.trips.push(x)}let blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='TLR_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('ดาวน์โหลดไฟล์สำรองข้อมูลแล้ว')}
+async function exportBackup(){let obj={app:'QTR Transport Report',version:1,exported:new Date().toISOString(),draft:readForm(),draftPhotos:pics,rates:readRates(),trips:[]};for(let id of listIds()){let x=await getItem(id);if(x)obj.trips.push(x)}let blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='TLR_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('ดาวน์โหลดไฟล์สำรองข้อมูลแล้ว')}
 (async function init(){let now=new Date();let y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),day=String(now.getDate()).padStart(2,'0');$('jobDate').value=`${y}-${m}-${day}`;try{const draft=JSON.parse(localStorage.getItem('tlr_draft_v1')||'null');writeForm(draft);activeTrip=draft?.activeTrip||null}catch(e){}let saved=await getItem('draft_pics');if(saved&&Array.isArray(saved.photos))pics=saved.photos;renderPics();listTrips();})();
 formIds.forEach(id=>$(id).addEventListener('input',()=>{persist();markUnsaved()}));
 for(let id of ['timeOrigin','timeLoaded','timeDestination','timeUnloaded'])$(id).addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;persist()});
@@ -243,7 +243,7 @@ $('saveTrip').onclick = async () => {
     }
     const id = previous?.id || 'trip_'+Date.now()+'_'+Math.random().toString(36).slice(2,9);
     const latest = previous ? await getItem(id) : null;
-    const saved = await putItem({id,time:Date.now(),data,photos,paid:latest?.paid===true});
+    const saved = await putItem({id,time:Date.now(),data,photos,paid:latest?.paid===true,finance:latest?.finance||defaultFinance(data.jobDate)});
     if (!saved) throw Error('บันทึกไม่สำเร็จ พื้นที่เก็บข้อมูลอาจเต็ม');
     setIds([id,...listIds().filter(existing => existing !== id)]);
     activeTrip=id;
@@ -273,6 +273,15 @@ $('newTrip').onclick=async()=>{
 };
 $('sendText').onclick=shareText;$('sendPhotos').onclick=sharePics;$('exportBackup').onclick=exportBackup;
 $('editInfo').onclick=()=>{let target=$('editFields');target.replaceChildren();infoIds.forEach((id,i)=>{let div=document.createElement('div');div.className='field';let label=document.createElement('label');label.textContent=names[i];let input=document.createElement('input');input.id='edit_'+id;input.value=$(id).value;div.append(label,input);target.append(div)});$('editDialog').classList.remove('hidden')};$('cancelInfo').onclick=()=>$('editDialog').classList.add('hidden');$('saveInfo').onclick=()=>{infoIds.forEach(id=>$(id).value=$('edit_'+id).value.trim());persist();$('editDialog').classList.add('hidden');markUnsaved();toast('แก้ไขข้อมูลประจำงานแล้ว')};
+
+function readRates(){try{return JSON.parse(localStorage.getItem('qtr_rates')||'[]')}catch{return []}}
+function validFinance(f){return !!f&&Number.isFinite(f.price)&&f.price>=0&&Number.isFinite(f.percent)&&f.percent>=0&&f.percent<=100}
+function defaultFinance(date){const rate=readRates().filter(x=>x.date<=date).sort((a,b)=>b.date.localeCompare(a.date))[0];return rate?{price:rate.price,percent:1}:undefined}
+function money(n){return n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function net(f){return Math.round((f.price-Math.round(f.price*f.percent)/100)*100)/100}
+async function saveFinance(id,f){const d=await dbReady;if(!d)return false;return new Promise(resolve=>{const tx=d.transaction('items','readwrite'),st=tx.objectStore('items'),req=st.get(id);let found=false;req.onsuccess=()=>{if(req.result){found=true;st.put({...req.result,finance:f})}};tx.oncomplete=()=>resolve(found);tx.onerror=tx.onabort=()=>resolve(false)})}
+async function renderFinance(){const month=$('finMonth').value;const target=$('finTrips');target.replaceChildren();let total=0,paid=0,count=0,missing=0;const rates=$('rateList');rates.textContent=readRates().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>x.date+' : '+money(x.price)+' บาท').join(' | ');for(const id of listIds()){const item=await getItem(id);if(!item||!item.data.jobDate.startsWith(month))continue;count++;const f=validFinance(item.finance)?item.finance:defaultFinance(item.data.jobDate);if(f){total+=net(f);if(item.paid)paid+=net(f)}else missing++;const row=document.createElement('div');row.style.cssText='border-top:1px solid #ddd;padding:12px 0';const title=document.createElement('strong');title.textContent=item.data.jobDate+' · '+(item.data.destination||'');const price=document.createElement('input');price.type='number';price.min='0';price.step='.01';price.placeholder='ค่าขนส่ง';price.value=f?.price??'';const percent=document.createElement('input');percent.type='number';percent.min='0';percent.max='100';percent.step='.01';percent.value=f?.percent??1;const fields=document.createElement('div');fields.className='grid2';for(const [label,input] of [['ค่าขนส่ง (บาท)',price],['หัก (%)',percent]]){const box=document.createElement('div');box.className='field';const lab=document.createElement('label');lab.textContent=label;box.append(lab,input);fields.append(box)}const save=document.createElement('button');save.className='mini-btn';save.textContent='บันทึกราคาเที่ยวนี้';save.onclick=async()=>{const value={price:Number(price.value),percent:Number(percent.value)};if(price.value===''||percent.value===''||!validFinance(value)){toast('กรุณากรอกราคาและเปอร์เซ็นต์ให้ถูกต้อง');return}if(await saveFinance(id,value))renderFinance();else toast('บันทึกไม่สำเร็จ')};const status=document.createElement('p');status.textContent=(item.paid?'จ่ายแล้ว':'ยังไม่จ่าย')+' · '+(f?money(net(f))+' บาท':'ยังไม่กำหนดราคา');status.style.color=item.paid?'#09843e':'#b42318';row.append(title,fields,save,status);target.append(row)}$('finTotals').innerHTML='<p>จำนวนเที่ยว '+count+' · ยังไม่กำหนดราคา '+missing+'</p><p>ยอดวิ่งรวม <strong>'+money(total)+'</strong> บาท</p><p style="color:#09843e">ยอดจ่ายแล้ว <strong>'+money(paid)+'</strong> บาท</p><p style="color:#b42318">ยอดค้างรับ <strong>'+money(total-paid)+'</strong> บาท</p>'}
+$('finMonth').value=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');$('rateDate').value=$('finMonth').value+'-01';$('finMonth').onchange=renderFinance;$('financeTab').onclick=()=>{$('reportPage').classList.add('hidden');$('financePage').classList.remove('hidden');renderFinance()};$('reportTab').onclick=()=>{$('financePage').classList.add('hidden');$('reportPage').classList.remove('hidden');listTrips()};$('rateSave').onclick=async()=>{const date=$('rateDate').value,price=Number($('rateValue').value);if(!date||$('rateValue').value===''||!Number.isFinite(price)||price<0){toast('กรุณากรอกวันที่และราคา');return}const rates=readRates().filter(x=>x.date!==date);rates.push({date,price});localStorage.setItem('qtr_rates',JSON.stringify(rates));for(const id of listIds()){const item=await getItem(id);if(item&&!validFinance(item.finance)){const f=defaultFinance(item.data.jobDate);if(f)await saveFinance(id,f)}}renderFinance()};
 </script>
 </body>
 </html>
