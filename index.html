@@ -7,7 +7,7 @@
 <meta content="#092d66" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<title>QTR Transport Report V2.3</title>
+<title>QTR Transport Report V2.4</title>
 <link rel="icon" type="image/png" href="favicon.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
 
@@ -109,16 +109,16 @@
 .trip>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.trip-pay{display:flex;align-items:center;gap:4px;flex-shrink:0;font-size:12px;font-weight:700;color:#b42318;cursor:pointer}.trip-pay input{width:17px;height:17px;margin:0;accent-color:#09843e}.trip-pay.is-paid{color:#09843e}@media(max-width:350px){.trip{flex-wrap:wrap}.trip>div:first-child{flex-basis:100%}}
 .brand-title{font-size:17px!important;line-height:1.25!important}.brand{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr)!important}.brand-title small{font-size:11px!important;margin-top:4px}.time-grid{grid-template-columns:1fr}.time-field label{font-size:15px}.time-field input{width:110px}.time-field input[readonly]{background:#edf3fb}.backup-actions{display:flex;gap:5px;flex-wrap:wrap}.backup-head{flex-wrap:wrap}
 .hero{height:88px!important;min-height:88px!important;padding:8px 9px!important}.brand-title .brand-subtitle{display:block;white-space:nowrap;font-size:clamp(11px,3.7vw,17px)}.brand-title small{display:inline!important;margin:0!important;font-size:10px!important;white-space:nowrap}.graphic-logo{max-height:68px}
-</style>
+.jumpnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0;background:var(--bg)} #savedSection,#reportCard{scroll-margin-top:85px}.date-wrap input[type=date],#savedChoice,.trip strong{font-weight:850}.preview{-webkit-user-select:text;user-select:text;cursor:text}.jumpnav button{min-height:42px}</style>
 </head>
 <body>
 <main class="app">
 <header class="hero">
-<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.3</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
+<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.4</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
 </header>
-<div class="content"><div class="actions"><button class="action a-blue" id="reportTab">รายงานเที่ยวงาน</button><button class="action a-green" id="financeTab">การเงิน</button></div><section id="financePage" class="card hidden"><div class="cardhead">การเงิน</div><div class="cardbody"><div class="field"><label>เดือน</label><input type="month" id="finMonth"></div><div id="finTotals"></div><div id="finTrips"></div></div></section><div id="reportPage">
+<div class="content"><div class="actions"><button class="action a-blue" id="reportTab">รายงานเที่ยวงาน</button><button class="action a-green" id="financeTab">การเงิน</button></div><section id="financePage" class="card hidden"><div class="cardhead">การเงิน</div><div class="cardbody"><div class="field"><label>เดือน</label><input type="month" id="finMonth"></div><div id="finTotals"></div><div id="finTrips"></div></div></section><div id="reportPage"><nav class="jumpnav"><button class="mini-btn" id="jumpTop">↑ กลับขึ้นบน</button><button class="mini-btn" id="jumpSaved">เที่ยวงานที่บันทึกไว้ ↓</button></nav>
 <section class="card"><div class="cardhead">🚚 ข้อมูลประจำงาน <button class="mini-btn" id="editInfo">✎ แก้ไขข้อมูล</button></div><div class="cardbody"><div class="grid2">
-<div class="field"><label for="employer">ผู้ว่าจ้าง (ถ้ามี)</label><input id="employer" readonly value=""/></div><div class="field"><label>ต้นทาง</label><input id="origin" readonly="" value="เสริมสุข ชลบุรี"/></div><div class="field"><label>ปลายทาง</label><input id="destination" readonly="" value="ซีพี ออลล์ ชลบุรี"/></div><div class="field"><label>ทะเบียนหัวรถ</label><input id="truckPlate" readonly="" value="71-7117 ฉช."/></div><div class="field"><label>ทะเบียนลูกพ่วง</label><input id="trailerPlate" readonly="" value="71-7118 ฉช."/></div><div class="field span2"><label>คนขับชื่อ</label><input id="driver" readonly="" value="นายพิษณุ ผ่องภิญโญ"/></div></div></div></section>
+<div class="field"><label>ต้นทาง</label><input id="origin" readonly="" value="เสริมสุข ชลบุรี"/></div><div class="field"><label>ปลายทาง</label><input id="destination" readonly="" value="ซีพี ออลล์ ชลบุรี"/></div><div class="field"><label>ทะเบียนหัวรถ</label><input id="truckPlate" readonly="" value="71-7117 ฉช."/></div><div class="field"><label>ทะเบียนลูกพ่วง</label><input id="trailerPlate" readonly="" value="71-7118 ฉช."/></div><div class="field span2"><label>คนขับชื่อ</label><input id="driver" readonly="" value="นายพิษณุ ผ่องภิญโญ"/></div></div></div></section>
 <section class="card"><div class="cardbody"><div class="date-wrap"><label for="jobDate">📅 วันที่รับสินค้า</label><input id="jobDate" type="date"/></div></div></section>
 <section class="card"><div class="cardhead light">◷ รายละเอียดเวลา <span class="helper" style="color:#113c76">ใส่ 4 หลัก เช่น 1430</span></div><div class="cardbody time-grid">
 <div class="time-field"><label for="timeOrigin">🚚 ถึงต้นทาง</label><input id="timeOrigin" inputmode="numeric" maxlength="4" placeholder="HHMM"/></div><div class="time-field"><label for="timeLoaded">📦 ขึ้นสินค้าเสร็จ</label><input id="timeLoaded" inputmode="numeric" maxlength="4" placeholder="HHMM"/></div><div class="time-field"><label for="timeDestination">🏁 ถึงปลายทาง</label><input id="timeDestination" inputmode="numeric" maxlength="4" placeholder="HHMM"/></div><div class="time-field"><label for="timeBill">📄 ยื่นบิล (+5 นาที)</label><input id="timeBill" readonly placeholder="อัตโนมัติ"/></div><div class="time-field"><label for="timeUnloaded">✅ ลงสินค้าเสร็จ</label><input id="timeUnloaded" inputmode="numeric" maxlength="4" placeholder="HHMM"/></div></div></section>
@@ -126,12 +126,12 @@
 <section class="card"><div class="cardbody"><div class="date-wrap"><label for="pallets">▦ จำนวนพาเลท (ตัว)</label><input id="pallets" inputmode="numeric" min="0" placeholder="เช่น 24" step="1" type="number"/></div></div></section>
 <section class="card"><div class="cardhead light" style="font-size:14px">▧ รูปภาพรายงาน <span class="badge" id="photoCount">0/12</span></div><div class="cardbody"><label class="pick" for="fileImages">📷 เลือกรูป / ถ่ายรูป<small><br/>สูงสุด 12 รูป</small></label><input accept="image/*" class="hidden" id="fileImages" multiple="" type="file"/><div class="photos" id="photoList"></div></div></section>
 <section class="card"><div class="cardhead light">💬 หมายเหตุ (เพิ่มเติม)</div><div class="cardbody"><div class="field"><textarea id="remarks" placeholder="พิมพ์หมายเหตุเพิ่มเติม เช่น รายละเอียดงาน ปัญหาอื่น ๆ ..."></textarea></div></div></section>
-<div class="actions"><button class="action a-white" id="sendText">🟢 ส่งข้อความเข้า LINE</button><button class="action a-white2" id="sendPhotos">▧ ส่งรูปภาพเข้า LINE</button><button class="action save-pending" id="saveTrip">▣ บันทึกเที่ยวงาน</button><button class="action a-blue" id="newTrip">🔄 เริ่มเที่ยวงานใหม่</button></div>
-<section class="card hidden" id="reportCard"><div class="cardhead">📋 ตัวอย่างข้อความที่จะส่ง</div><div class="cardbody"><div class="preview" id="reportPreview"></div><div class="small-actions" style="margin-top:10px"><button class="quiet" id="copyReport">คัดลอกข้อความ</button><button class="quiet" id="closeReport">ปิด</button></div></div></section>
-<section class="card"><div class="cardhead backup-head">🗂 เที่ยวงานที่บันทึกไว้ <div class="backup-actions"><button class="mini-btn" id="exportBackup">สำรองข้อมูล</button><button class="mini-btn" id="importBackup">นำเข้าข้อมูล</button><input type="file" accept=".json,application/json" id="backupFile" class="hidden"></div></div><div class="cardbody" id="tripList"><span class="helper">ยังไม่มีเที่ยวงานที่บันทึก</span></div></section>
+<div class="actions"><button class="action a-white" id="sendText">📋 ตัวอย่างข้อความก่อนส่ง</button><button class="action a-white2" id="sendPhotos">▧ ส่งรูปภาพเข้า LINE</button><button class="action save-pending" id="saveTrip">▣ บันทึกเที่ยวงาน</button><button class="action a-blue" id="newTrip">🔄 เริ่มเที่ยวงานใหม่</button></div>
+<section class="card hidden" id="reportCard"><div class="cardhead">📋 ตัวอย่างข้อความที่จะส่ง</div><div class="cardbody"><div class="preview" id="reportPreview"></div><div class="small-actions" style="margin-top:10px"><button class="quiet" id="copyReport">คัดลอกข้อความ</button><button class="quiet" id="shareReport">ส่ง LINE</button><button class="quiet" id="closeReport">ปิด</button></div></div></section>
+<section class="card" id="savedSection"><div class="cardhead backup-head">🗂 เที่ยวงานที่บันทึกไว้ <div class="backup-actions"><button class="mini-btn" id="exportBackup">สำรองข้อมูล</button><button class="mini-btn" id="importBackup">นำเข้าข้อมูล</button><input type="file" accept=".json,application/json" id="backupFile" class="hidden"></div></div><div class="cardbody" id="tripList"><span class="helper">ยังไม่มีเที่ยวงานที่บันทึก</span></div></section>
 <p class="tip">หมายเหตุ: ปุ่มส่ง LINE จะเปิดหน้าต่างแชร์ของ iPhone เพื่อให้เลือก LINE และห้องแชตด้วยตนเอง ไม่สามารถส่งอัตโนมัติโดยไม่ยืนยันได้ การจัดกลุ่มรูปสูงสุด 12 รูปขึ้นอยู่กับการรองรับของ LINE และ iOS ควรสำรองข้อมูลเป็นระยะ เพราะข้อมูลที่เก็บใน Safari อาจหายเมื่อมีการล้างข้อมูลเว็บไซต์</p>
 <div class="notice">ⓘ บันทึกข้อมูลการรับ–ส่งสินค้า พร้อมรูปภาพ และแยกแชร์ข้อความ/รูปภาพเข้า LINE</div>
-</div><div class="bottomline">QTR · Transport Report · Version 2.2</div>
+</div><div class="bottomline">QTR · Transport Report · Version 2.4</div>
 </div>
 </main>
 <div aria-label="แก้ไขข้อมูลประจำงาน" aria-modal="true" class="dialog hidden" id="editDialog" role="dialog"><div><h3>✎ แก้ไขข้อมูลประจำงาน</h3><div id="editFields"></div><div class="actions"><button class="action a-blue" id="cancelInfo">ยกเลิก</button><button class="action a-green" id="saveInfo">บันทึกข้อมูล</button></div></div></div>
@@ -143,9 +143,9 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const infoIds=['employer','origin','destination','truckPlate','trailerPlate','driver'];
+const infoIds=['origin','destination','truckPlate','trailerPlate','driver'];
 const formIds=[...infoIds,'jobDate','timeOrigin','timeLoaded','timeDestination','timeBill','timeUnloaded','pallets','remarks'];
-const names=['ผู้ว่าจ้าง','ต้นทาง','ปลายทาง','ทะเบียนหัวรถ','ทะเบียนลูกพ่วง','คนขับชื่อ'];
+const names=['ต้นทาง','ปลายทาง','ทะเบียนหัวรถ','ทะเบียนลูกพ่วง','คนขับชื่อ'];
 let pics=[],db=null,saveTimer=null;
 const dbReady=new Promise(resolve=>{try{let r=indexedDB.open('TLR_Transport_V1',1);r.onupgradeneeded=()=>{let d=r.result; if(!d.objectStoreNames.contains('items'))d.createObjectStore('items',{keyPath:'id'})};r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>resolve(null)}catch(e){resolve(null)}});
 function getItem(id){return new Promise(async resolve=>{let d=await dbReady;if(!d)return resolve(null);try{let r=d.transaction('items','readonly').objectStore('items').get(id);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null)}catch(e){resolve(null)}})}
@@ -153,13 +153,13 @@ function putItem(obj){return new Promise(async resolve=>{let d=await dbReady;if(
 function delItem(id){return new Promise(async resolve=>{let d=await dbReady;if(!d)return resolve(false);try{let r=d.transaction('items','readwrite').objectStore('items').delete(id);r.onsuccess=()=>resolve(true);r.onerror=()=>resolve(false)}catch(e){resolve(false)}})}
 function syncBill(){let v=$('timeDestination').value;if(!/^\d{4}$/.test(v)||+v.slice(0,2)>23||+v.slice(2)>59){$('timeBill').value='';return}let n=(+v.slice(0,2)*60 + +v.slice(2)+5)%1440;$('timeBill').value=String(Math.floor(n/60)).padStart(2,'0')+String(n%60).padStart(2,'0')}
 function readForm(){syncBill();return Object.fromEntries(formIds.map(id=>[id,$(id).value]))}
-function writeForm(o){if(!o)return;$('employer').value=o.employer||'';for(let id of formIds)if(typeof o[id]==='string')$(id).value=o[id];syncBill()}
+function writeForm(o){if(!o)return;for(let id of formIds)if(typeof o[id]==='string')$(id).value=o[id];syncBill()}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3000)}
 function formatDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return '-';let [y,m,d]=v.split('-').map(Number);return `${d}/${m}/${y+543}`}
 function prettyTime(v){if(!v)return '-';let s=v.replace(/\D/g,'');if(s.length!==4||+s.slice(0,2)>23||+s.slice(2)>59)return '(เวลาไม่ถูกต้อง)';return `${s.slice(0,2)}:${s.slice(2)} น.`}
-function messageText(o=readForm()){let lines=['📋 รายงานการขนส่งสินค้า','',`วันที่รับสินค้า: ${formatDate(o.jobDate)}`,...(o.employer?[`ผู้ว่าจ้าง: ${o.employer}`]:[]),`ต้นทาง: ${o.origin||'-'}`,`ปลายทาง: ${o.destination||'-'}`,`ทะเบียนรถ: ${[o.truckPlate,o.trailerPlate].filter(Boolean).join(' / ')||'-'}`,`คนขับชื่อ: ${o.driver||'-'}`,'','รายละเอียดเวลา',`• ถึงต้นทาง: ${prettyTime(o.timeOrigin)}`,`• ขึ้นสินค้าเสร็จ: ${prettyTime(o.timeLoaded)}`,`• ถึงปลายทาง: ${prettyTime(o.timeDestination)}`,`• ยื่นบิล: ${prettyTime(o.timeBill)}`,`• ลงสินค้าเสร็จ: ${prettyTime(o.timeUnloaded)}`,'',`จำนวนพาเลท: ${o.pallets||'-'} ตัว`];if(o.remarks.trim())lines.push('',`หมายเหตุ: ${o.remarks.trim()}`);return lines.join('\n')}
+function messageText(o=readForm()){let lines=['📋 รายงานการขนส่งสินค้า','',`วันที่รับสินค้า: ${formatDate(o.jobDate)}`,`ต้นทาง: ${o.origin||'-'}`,`ปลายทาง: ${o.destination||'-'}`,`ทะเบียนรถ: ${[o.truckPlate,o.trailerPlate].filter(Boolean).join(' / ')||'-'}`,`คนขับชื่อ: ${o.driver||'-'}`,'','รายละเอียดเวลา',`• ถึงต้นทาง: ${prettyTime(o.timeOrigin)}`,`• ขึ้นสินค้าเสร็จ: ${prettyTime(o.timeLoaded)}`,`• ถึงปลายทาง: ${prettyTime(o.timeDestination)}`,`• ยื่นบิล: ${prettyTime(o.timeBill)}`,`• ลงสินค้าเสร็จ: ${prettyTime(o.timeUnloaded)}`,'',`จำนวนพาเลท: ${o.pallets||'-'} ตัว`];if(o.remarks.trim())lines.push('',`หมายเหตุ: ${o.remarks.trim()}`);return lines.join('\n')}
 let activeTrip=null;
-function persist(){try{localStorage.setItem('tlr_draft_v1',JSON.stringify({...readForm(),activeTrip}))}catch(e){toast('พื้นที่บันทึกเต็ม โปรดสำรองข้อมูล')}}
+function persist(){if(!$('reportCard').classList.contains('hidden'))$('reportPreview').textContent=messageText();try{localStorage.setItem('tlr_draft_v1',JSON.stringify({...readForm(),activeTrip}))}catch(e){toast('พื้นที่บันทึกเต็ม โปรดสำรองข้อมูล')}}
 function photoPersist(){putItem({id:'draft_pics',photos:pics}).then(ok=>{if(!ok)toast('ไม่สามารถบันทึกรูปถาวรได้ กรุณาส่งหรือสำรองรูปไว้')})}
 function renderPics(){let root=$('photoList');root.replaceChildren();$('photoCount').textContent=`${pics.length}/12`;pics.forEach((s,i)=>{let div=document.createElement('div');div.className='pic';let im=document.createElement('img');im.src=s;im.alt=`รูปที่ ${i+1}`;let b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','ลบรูปที่ '+(i+1));b.onclick=()=>{pics.splice(i,1);renderPics();photoPersist();markUnsaved()};div.append(im,b);root.append(div)})}
 function toJpeg(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>{let img=new Image;img.onload=()=>{let max=1280,scale=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};img.onerror=()=>reject(Error('รูปภาพไม่รองรับ'));img.src=reader.result};reader.onerror=()=>reject(Error('อ่านรูปภาพไม่ได้'));reader.readAsDataURL(file)})}
@@ -191,20 +191,17 @@ async function exportBackup(){let obj={app:'QTR Transport Report',version:1,expo
 formIds.forEach(id=>$(id).addEventListener('input',()=>{persist();markUnsaved()}));
 for(let id of ['timeOrigin','timeLoaded','timeDestination','timeUnloaded'])$(id).addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);if(v!==e.target.value)e.target.value=v;persist()});
 $('fileImages').addEventListener('change',async e=>{let chosen=[...e.target.files],remain=12-pics.length;if(chosen.length>remain)toast('เพิ่มได้อีก '+remain+' รูป');for(let file of chosen.slice(0,remain)){try{pics.push(await toJpeg(file))}catch(err){toast('รูปบางไฟล์อ่านไม่ได้')}}e.target.value='';renderPics();photoPersist();markUnsaved()});
-$('closeReport').onclick=()=>$('reportCard').classList.add('hidden');$('copyReport').onclick=async()=>{let s=messageText();try{await navigator.clipboard.writeText(s);toast('คัดลอกรายงานแล้ว')}catch(e){toast('กรุณาเลือกข้อความเพื่อคัดลอก')}};
+$('closeReport').onclick=()=>$('reportCard').classList.add('hidden');$('copyReport').onclick=async()=>{let s=messageText();try{await navigator.clipboard.writeText(s);toast('คัดลอกรายงานแล้ว')}catch(e){const range=document.createRange();range.selectNodeContents($('reportPreview'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);try{if(document.execCommand('copy')){toast('คัดลอกรายงานแล้ว');return}}catch{}toast('เลือกข้อความแล้ว กดคัดลอกได้เลย')}};
 function jobKey(value) {
   return String(value || '').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
 }
 function matchesJob(saved, draft) {
   if (!draft.jobDate || saved.jobDate !== draft.jobDate) return false;
-  if (jobKey(draft.employer) || jobKey(saved.employer)) {
-    return jobKey(saved.employer) === jobKey(draft.employer);
-  }
   return ['origin','destination'].every(key => jobKey(saved[key]) === jobKey(draft[key]));
 }
 function askBeforeSave(matches, data) {
   const dialog = $('saveChoice'), select = $('savedChoice'), update = $('updateChoice');
-  $('choiceText').textContent = [formatDate(data.jobDate),data.employer || [data.origin,data.destination].join(' → '),
+  $('choiceText').textContent = [formatDate(data.jobDate),[data.origin,data.destination].join(' → '),
     'ต้องการบันทึกทับเที่ยวเดิม หรือบันทึกเป็นเที่ยวใหม่?'].join(' · ');
   select.replaceChildren(new Option('เลือกเที่ยวที่ต้องการบันทึกทับ',''),
     ...matches.map((row,i) => new Option(
@@ -271,7 +268,7 @@ $('newTrip').onclick=async()=>{
  pics=[];renderPics();$('fileImages').value='';$('reportCard').classList.add('hidden');persist();
  await putItem({id:'draft_pics',photos:[]});markUnsaved();toast('พร้อมเริ่มเที่ยวงานใหม่');window.scrollTo({top:0,behavior:'smooth'});
 };
-$('sendText').onclick=shareText;$('sendPhotos').onclick=sharePics;$('exportBackup').onclick=exportBackup;
+$('jumpTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('jumpSaved').onclick=()=>$('savedSection').scrollIntoView({behavior:'smooth',block:'start'});$('sendText').onclick=report;$('shareReport').onclick=shareText;$('sendPhotos').onclick=sharePics;$('exportBackup').onclick=exportBackup;
 $('editInfo').onclick=()=>{let target=$('editFields');target.replaceChildren();infoIds.forEach((id,i)=>{let div=document.createElement('div');div.className='field';let label=document.createElement('label');label.textContent=names[i];let input=document.createElement('input');input.id='edit_'+id;input.value=$(id).value;div.append(label,input);target.append(div)});$('editDialog').classList.remove('hidden')};$('cancelInfo').onclick=()=>$('editDialog').classList.add('hidden');$('saveInfo').onclick=()=>{infoIds.forEach(id=>$(id).value=$('edit_'+id).value.trim());persist();$('editDialog').classList.add('hidden');markUnsaved();toast('แก้ไขข้อมูลประจำงานแล้ว')};
 
 function readRates(){try{return JSON.parse(localStorage.getItem('qtr_rates')||'[]')}catch{return []}}
