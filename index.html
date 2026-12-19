@@ -7,7 +7,7 @@
 <meta content="#092d66" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<title>QTR Transport Report V2.12</title>
+<title>QTR Transport Report V2.13</title>
 <link rel="icon" type="image/png" href="favicon.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
 
@@ -103,8 +103,8 @@
 .graphic-qlr{justify-self:start}.graphic-wmt{justify-self:end}
 .brand-title{min-width:0!important;font-weight:900!important;font-size:clamp(11px,3.15vw,17px)!important;line-height:1.4!important;text-align:center!important;text-wrap:balance;color:#fff}
 @media(max-width:370px){.hero{height:104px!important;min-height:104px!important}.brand{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr)!important;gap:3px!important}.brand-title{font-size:11px!important}.graphic-logo{max-height:68px}}
- .save-pending{background:linear-gradient(140deg,#f7cb36,#d99a08);color:#503500}
-.save-done{background:linear-gradient(140deg,#109452,#01662d);color:white}
+ .save-pending{background:#163c78;color:white}
+.save-done{background:#163c78;color:white}
 .date-wrap #pallets{max-width:54%;font-size:16px}
 .trip>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.trip-pay{display:flex;align-items:center;gap:4px;flex-shrink:0;font-size:12px;font-weight:700;color:#b42318;cursor:pointer}.trip-pay input{width:17px;height:17px;margin:0;accent-color:#09843e}.trip-pay.is-paid{color:#09843e}@media(max-width:350px){.trip{flex-wrap:wrap}.trip>div:first-child{flex-basis:100%}}
 .brand-title{font-size:17px!important;line-height:1.25!important}.brand{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr)!important}.brand-title small{font-size:11px!important;margin-top:4px}.time-grid{grid-template-columns:1fr}.time-field label{font-size:15px}.time-field input{width:110px}.time-field input[readonly]{background:#edf3fb}.backup-actions{display:flex;gap:5px;flex-wrap:wrap}.backup-head{flex-wrap:wrap}
@@ -114,7 +114,7 @@
 <body>
 <main class="app">
 <header class="hero">
-<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.12</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
+<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.13</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
 </header>
 <div class="content"><div class="actions"><button class="action a-blue" id="reportTab">รายงานเที่ยวงาน</button><button class="action a-green" id="financeTab">การเงิน</button><button class="mini-btn" id="refreshApp" aria-label="รีเฟรช">⟳</button></div><section id="financePage" class="card hidden"><div class="cardhead">การเงิน</div><div class="cardbody"><div class="field"><label>เดือน</label><input type="month" id="finMonth"></div><div id="finTotals"></div><div id="finTrips"></div></div></section><div id="reportPage"><nav class="jumpnav"><button class="mini-btn" id="jumpSaved">เที่ยวงานที่บันทึกไว้ ↓</button><button class="mini-btn" id="jumpTop">↑ กลับขึ้นบน</button></nav>
 <section class="card"><div class="cardhead">🚚 ข้อมูลประจำงาน <button class="mini-btn" id="editInfo">✎ แก้ไขข้อมูล</button></div><div class="cardbody"><div class="grid2">
@@ -126,7 +126,7 @@
 <section class="card"><div class="cardbody"><div class="date-wrap"><label for="pallets">▦ จำนวนพาเลท (ตัว)</label><input id="pallets" inputmode="numeric" min="0" placeholder="เช่น 24" step="1" type="number"/></div></div></section>
 <section class="card"><div class="cardhead light" style="font-size:14px">▧ รูปภาพรายงาน <span class="badge" id="photoCount">0/12</span></div><div class="cardbody"><label class="pick" for="fileImages">📷 เลือกรูป / ถ่ายรูป<small><br/>สูงสุด 12 รูป</small></label><input accept="image/*" class="hidden" id="fileImages" multiple="" type="file"/><div class="photos" id="photoList"></div></div></section>
 <section class="card"><div class="cardhead light">💬 หมายเหตุ (เพิ่มเติม)</div><div class="cardbody"><div class="field"><textarea id="remarks" placeholder="พิมพ์หมายเหตุเพิ่มเติม เช่น รายละเอียดงาน ปัญหาอื่น ๆ ..."></textarea></div></div></section>
-<div class="actions"><button class="action a-white" id="sendText" style="background:#facc15;color:#222">📋 ตัวอย่างข้อความก่อนส่ง</button><button class="action save-pending" id="saveTrip">▣ บันทึกเที่ยวงาน</button><button class="action a-green" id="directShare" style="background:#facc15;color:#222">ส่งข้อความเข้า LINE</button><button class="action a-white2" id="sendPhotos">▧ ส่งรูปเข้า LINE</button><button class="action a-white2" id="directCopy">คัดลอกข้อความ</button><button class="action a-blue" id="newTrip">🔄 เริ่มเที่ยวงานใหม่</button></div>
+<div class="actions"><button class="action a-white" id="sendText" style="background:#e2e8f0;color:#24364b;border-color:#a8b8cb">📋 ตัวอย่างข้อความก่อนส่ง</button><button class="action save-pending" id="saveTrip">▣ บันทึกเที่ยวงาน</button><button class="action a-green" id="directShare" style="background:#facc15;color:#222">ส่งข้อความเข้า LINE</button><button class="action a-white2" id="sendPhotos" style="background:#087e83;color:white;border-color:#087e83">▧ ส่งรูปเข้า LINE</button><button class="action a-white2" id="directCopy" style="background:#5545a5;color:white;border-color:#5545a5">คัดลอกข้อความ</button><button class="action a-blue" id="newTrip" style="background:#07843e;color:white">🔄 เริ่มเที่ยวงานใหม่</button></div>
 <section class="card hidden" id="reportCard"><div class="cardhead">📋 ตัวอย่างข้อความที่จะส่ง</div><div class="cardbody"><div class="preview" id="reportPreview"></div><div class="small-actions" style="margin-top:10px"><button class="quiet" id="closeReport">ปิด</button></div></div></section>
 <section class="card" id="savedSection"><div class="cardhead backup-head">🗂 เที่ยวงานที่บันทึกไว้ <div class="backup-actions"><button class="mini-btn" id="exportBackup">สำรองข้อมูล</button><button class="mini-btn" id="importBackup">นำเข้าข้อมูล</button><input type="file" accept=".json,application/json" id="backupFile" class="hidden"></div></div><div class="cardbody" id="tripList"><span class="helper">ยังไม่มีเที่ยวงานที่บันทึก</span></div></section>
 <p class="tip">หมายเหตุ: ปุ่มส่ง LINE จะเปิดหน้าต่างแชร์ของ iPhone เพื่อให้เลือก LINE และห้องแชตด้วยตนเอง ไม่สามารถส่งอัตโนมัติโดยไม่ยืนยันได้ การจัดกลุ่มรูปสูงสุด 12 รูปขึ้นอยู่กับการรองรับของ LINE และ iOS ควรสำรองข้อมูลเป็นระยะ เพราะข้อมูลที่เก็บใน Safari อาจหายเมื่อมีการล้างข้อมูลเว็บไซต์</p>
@@ -258,8 +258,8 @@ $('saveTrip').onclick = async () => {
     button.disabled=false;
   }
 };
-function markUnsaved(){ $('saveTrip').classList.remove('save-done');$('saveTrip').classList.add('save-pending'); }
-function markSaved(){ $('saveTrip').classList.remove('save-pending');$('saveTrip').classList.add('save-done'); }
+function markUnsaved(){ $('saveTrip').textContent='▣ บันทึกเที่ยวงาน';$('saveTrip').classList.remove('save-done');$('saveTrip').classList.add('save-pending'); }
+function markSaved(){ $('saveTrip').innerHTML='<span style="color:#86efac">✓</span> บันทึกแล้ว';$('saveTrip').classList.remove('save-pending');$('saveTrip').classList.add('save-done'); }
 $('newTrip').onclick=async()=>{
  if(!confirm('เริ่มเที่ยวงานใหม่?\\nช่องกรอกและรูปภาพที่ยังไม่บันทึกจะถูกล้าง แต่ประวัติที่บันทึกไว้จะยังอยู่'))return;
  activeTrip=null;
