@@ -7,7 +7,7 @@
 <meta content="#092d66" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-<title>QTR Transport Report V2.6</title>
+<title>QTR Transport Report V2.7</title>
 <link rel="icon" type="image/png" href="favicon.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
 
@@ -114,7 +114,7 @@
 <body>
 <main class="app">
 <header class="hero">
-<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.6</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
+<div class="brand"><img class="graphic-logo graphic-qlr" src="qlr-logo.png" alt="QLR"/><div class="brand-title">รายงาน<br><span class="brand-subtitle">การขนส่งสินค้า <small>V2.7</small></span></div><img class="graphic-logo graphic-wmt" src="wmt-logo.png" alt="WMT"/></div>
 </header>
 <div class="content"><div class="actions"><button class="action a-blue" id="reportTab">รายงานเที่ยวงาน</button><button class="action a-green" id="financeTab">การเงิน</button><button class="mini-btn" id="refreshApp" aria-label="รีเฟรช">⟳</button></div><section id="financePage" class="card hidden"><div class="cardhead">การเงิน</div><div class="cardbody"><div class="field"><label>เดือน</label><input type="month" id="finMonth"></div><div id="finTotals"></div><div id="finTrips"></div></div></section><div id="reportPage"><nav class="jumpnav"><button class="mini-btn" id="jumpSaved">เที่ยวงานที่บันทึกไว้ ↓</button><button class="mini-btn" id="jumpTop">↑ กลับขึ้นบน</button></nav>
 <section class="card"><div class="cardhead">🚚 ข้อมูลประจำงาน <button class="mini-btn" id="editInfo">✎ แก้ไขข้อมูล</button></div><div class="cardbody"><div class="grid2">
@@ -157,7 +157,7 @@ function writeForm(o){if(!o)return;for(let id of formIds)if(typeof o[id]==='stri
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3000)}
 function formatDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return '-';let [y,m,d]=v.split('-').map(Number);return `${d}/${m}/${y+543}`}
 function prettyTime(v){if(!v)return '-';let s=v.replace(/\D/g,'');if(s.length!==4||+s.slice(0,2)>23||+s.slice(2)>59)return '(เวลาไม่ถูกต้อง)';return `${s.slice(0,2)}:${s.slice(2)} น.`}
-function messageText(o=readForm()){let lines=['📋 รายงานการขนส่งสินค้า','',`วันที่รับสินค้า: ${formatDate(o.jobDate)}`,`ต้นทาง: ${o.origin||'-'}`,`ปลายทาง: ${o.destination||'-'}`,'ทะเบียนรถ:',`${[o.truckPlate,o.trailerPlate].filter(Boolean).join(' / ')||'-'}`,`คนขับชื่อ: ${o.driver||'-'}`,'','รายละเอียดเวลา',`• ถึงต้นทาง: ${prettyTime(o.timeOrigin)}`,`• ขึ้นสินค้าเสร็จ: ${prettyTime(o.timeLoaded)}`,`• ถึงปลายทาง: ${prettyTime(o.timeDestination)}`,`• ยื่นบิล: ${prettyTime(o.timeBill)}`,`• ลงสินค้าเสร็จ: ${prettyTime(o.timeUnloaded)}`,'',`จำนวนพาเลท: ${o.pallets||'-'} ตัว`];if(o.remarks.trim())lines.push('',`หมายเหตุ: ${o.remarks.trim()}`);return lines.join('\n')}
+function messageText(o=readForm()){let lines=['📋 รายงานการขนส่งสินค้า','',`วันที่รับสินค้า: ${formatDate(o.jobDate)}`,`ต้นทาง: ${o.origin||'-'}`,`ปลายทาง: ${o.destination||'-'}`,`ทะเบียนรถ: ${o.truckPlate||'-'}`,...(o.trailerPlate?[`                 : ${o.trailerPlate}`]:[]),`คนขับชื่อ: ${o.driver||'-'}`,'','รายละเอียดเวลา',`• ถึงต้นทาง: ${prettyTime(o.timeOrigin)}`,`• ขึ้นสินค้าเสร็จ: ${prettyTime(o.timeLoaded)}`,`• ถึงปลายทาง: ${prettyTime(o.timeDestination)}`,`• ยื่นบิล: ${prettyTime(o.timeBill)}`,`• ลงสินค้าเสร็จ: ${prettyTime(o.timeUnloaded)}`,'',`จำนวนพาเลท: ${o.pallets||'-'} ตัว`];if(o.remarks.trim())lines.push('',`หมายเหตุ: ${o.remarks.trim()}`);return lines.join('\n')}
 let activeTrip=null;
 function persist(){if(!$('reportCard').classList.contains('hidden'))$('reportPreview').textContent=messageText();try{localStorage.setItem('tlr_draft_v1',JSON.stringify({...readForm(),activeTrip}))}catch(e){toast('พื้นที่บันทึกเต็ม โปรดสำรองข้อมูล')}}
 function photoPersist(){putItem({id:'draft_pics',photos:pics}).then(ok=>{if(!ok)toast('ไม่สามารถบันทึกรูปถาวรได้ กรุณาส่งหรือสำรองรูปไว้')})}
