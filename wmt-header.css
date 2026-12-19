@@ -1,0 +1,11 @@
+/* WMT header artwork — replaces only the visual header, not report functions. */
+.hero {
+  background: #063a82 url("wmt-header.png") center center / 100% 100% no-repeat !important;
+  aspect-ratio: 2040 / 267 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.hero::before, .hero::after { display: none !important; }
+.hero > * { display: none !important; }
